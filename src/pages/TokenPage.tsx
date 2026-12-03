@@ -4,6 +4,7 @@ import type { IndexFile } from "../lib/indexTypes";
 import { curveForToken, loadLaunch, shortError, STATUS_LABEL, type LaunchView } from "../lib/launch";
 import { graduate, type Wallet } from "../lib/wallet";
 import { SwapBox } from "../components/SwapBox";
+import { TeamLinkPanel } from "../components/TeamLinkPanel";
 import { routeFromView } from "../lib/trade";
 import { AddressLink, Avatar, CheckList, CurveChart, InventoryBars, Notice, Ring, TxLink, Verdict, fmt } from "../ui";
 
@@ -203,6 +204,11 @@ export const TokenPage = ({ curveOrToken, wallet, onConnect, index }: Props) => 
             <h2>Launch policy</h2>
             <CheckList checks={config.flags} />
           </section>
+
+          <TeamLinkPanel
+            token={state.baseToken}
+            metadataURI={index?.launches.find((l) => l.token.toLowerCase() === state.baseToken.toLowerCase())?.metadataURI}
+          />
         </div>
 
         <div>

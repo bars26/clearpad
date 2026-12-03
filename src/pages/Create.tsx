@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { TEAMLINK_URL, handle, isWebsite } from "../lib/teamlink";
 import type { IndexFile } from "../lib/indexTypes";
 import { loadConfig, shortError, type ConfigView } from "../lib/launch";
 import { WETH, createLaunch, type Wallet } from "../lib/wallet";
@@ -24,6 +25,9 @@ export const Create = ({ index, wallet, onConnect }: { index?: IndexFile; wallet
   const [symbol, setSymbol] = useState("");
   const [description, setDescription] = useState("");
   const [image, setImage] = useState("");
+  const [website, setWebsite] = useState("");
+  const [x, setX] = useState("");
+  const [telegram, setTelegram] = useState("");
   const [step, setStep] = useState<string>();
   const [err, setErr] = useState<string>();
   const [result, setResult] = useState<{ hash: string; curve: string }>();
@@ -42,9 +46,22 @@ export const Create = ({ index, wallet, onConnect }: { index?: IndexFile; wallet
   if (!index) return <p className="muted">Loading Configs…</p>;
 
   const metadataURI = `data:application/json;base64,${toBase64(
-    JSON.stringify({ name, symbol, description: description || undefined, image: image || undefined, createdWith: "clearpad" }),
+    JSON.stringify({
+      name,
+      symbol,
+      description: description || undefined,
+      image: image || undefined,
+      website: website || undefined,
+      twitter: handle(x, "x") ? `https://x.com/${handle(x, "x")}` : undefined,
+      telegram: handle(telegram, "tg") ? `https://t.me/${handle(telegram, "tg")}` : undefined,
+      createdWith: "clearpad",
+    }),
   )}`;
-  const valid = name.trim().length >= 2 && /^[A-Z0-9]{2,10}$/.test(symbol) && (!image || /^https:\/\//.test(image));
+  const valid = name.trim().length >= 2 && /^[A-Z0-9]{2,10}$/.test(symbol) &&
+    (!image || /^https:\/\//.test(image)) &&
+    (!website || isWebsite(website)) &&
+    (!x || !!handle(x, "x")) &&
+    (!telegram || !!handle(telegram, "tg"));
   const ready = view?.readiness.verdict === "ready";
 
   const submit = async () => {
@@ -138,6 +155,22 @@ export const Create = ({ index, wallet, onConnect }: { index?: IndexFile; wallet
             <span>Image URL (optional, https)</span>
             <input value={image} onChange={(e) => setImage(e.target.value.trim())} placeholder="https://…" />
           </label>
+          <label className="field">
+            <span>Website (optional, https)</span>
+            <input value={website} onChange={(e) => setWebsite(e.target.value.trim())} placeholder="https://yourproject.xyz" />
+          </label>
+          <label className="field">
+            <span>X account (optional)</span>
+            <input value={x} onChange={(e) => setX(e.target.value.trim())} placeholder="@yourproject" />
+          </label>
+          <label className="field">
+            <span>Telegram (optional)</span>
+            <input value={telegram} onChange={(e) => setTelegram(e.target.value.trim())} placeholder="t.me/yourproject" />
+          </label>
+          <p className="muted small">
+            Anyone can type any website here. To prove it is yours, put this token&apos;s address on that website after launch and
+            have it checked on <a href={TEAMLINK_URL} target="_blank" rel="noreferrer">TeamLink</a>.
+          </p>
           <p className="muted small">Metadata is stored on-chain as a data URI. Keep it short.</p>
           <button className="btn primary full" disabled={!!step || (!!wallet && (!valid || !ready))} onClick={submit}>
             {step ?? (!wallet ? "Connect wallet" : !ready ? "Config is blocked" : "Check & create")}
