@@ -19,10 +19,14 @@ import { curveMaxBaseOut, deltaQuote, destinationAmounts, Q128 } from "./readine
 
 export const WETH = "0x4200000000000000000000000000000000000006" as Address;
 /**
- * The registered Clearpad Standard Config on GIWA Sepolia. Undefined until the
- * operator wallet signs the registration; then filled from the ConfigCreated receipt.
+ * The registered Clearpad Standard Config on GIWA Sepolia (ConfigCreated, block 43428289).
+ * The Standard page re-reads it live and checks it still matches buildStandardPolicy.
  */
-export const CLEARPAD_STANDARD: { configId: number; owner: Address; tx: string } | undefined = undefined;
+export const CLEARPAD_STANDARD: { configId: number; owner: Address; tx: string } | undefined = {
+  configId: 179,
+  owner: "0x4F80B5c475fcEd34fc9A07FfCcF39E1Adc1406bf",
+  tx: "0x4158ba808838cbc963fbe0185bffa94549553804348ead030f87e5db404cd25d",
+};
 
 export const STANDARD_TARGET = 6_500_000_000_000_000_000n; // 6.5 WETH, 18 decimals
 export const STANDARD_DECIMALS = 9;
