@@ -108,7 +108,8 @@ export const Standard = ({ wallet, onConnect }: { wallet?: Wallet; onConnect: ()
             <p>
               Registered as <a href={`#/audit/${CLEARPAD_STANDARD.configId}`}>Config #{CLEARPAD_STANDARD.configId}</a> by{" "}
               <AddressLink address={CLEARPAD_STANDARD.owner} /> in <TxLink hash={CLEARPAD_STANDARD.tx} />. It is the default
-              on the <a href="#/create">Create</a> page.
+              on the <a href="#/create">Create</a> page. The launchpad share of fees is claimed from{" "}
+              <a href={`#/portfolio/${CLEARPAD_STANDARD.owner}`}>Portfolio → Fees to claim</a>.
             </p>
             {live?.state === "loading" && <p className="muted">Re-reading the registry…</p>}
             {live?.state === "error" && <Notice kind="error">{live.message}</Notice>}

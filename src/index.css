@@ -416,3 +416,9 @@ input::placeholder, textarea::placeholder { color: var(--dim); }
 .sk-text { height: 1.6rem; vertical-align: middle; }
 .avatar.sk { width: 64px; height: 64px; border-radius: 18px; }
 @keyframes shimmer { to { background-position: -150% 0; } }
+
+/* ---------- fees to claim ---------- */
+.earnings { margin: 1.5rem 0; }
+.claim-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.claim-row > div { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.claim-row .muted { overflow-wrap: anywhere; }

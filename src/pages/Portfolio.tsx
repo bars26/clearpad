@@ -4,6 +4,7 @@ import type { IndexFile } from "../lib/indexTypes";
 import { loadPortfolio, type Portfolio as P } from "../lib/portfolio";
 import { shortError, STATUS_LABEL } from "../lib/launch";
 import type { Wallet } from "../lib/wallet";
+import { Earnings } from "../components/Earnings";
 import { AddressLink, Avatar, Notice, Ring, Verdict, fmt, short } from "../ui";
 
 type Props = { index?: IndexFile; wallet?: Wallet; onConnect: () => void; address?: string };
@@ -109,6 +110,8 @@ export const Portfolio = ({ index, wallet, onConnect, address }: Props) => {
               <span>ETH for gas</span>
             </div>
           </div>
+
+          <Earnings owner={owner} index={index} wallet={wallet} />
 
           <div className="section-head">
             <h2>Holdings</h2>
