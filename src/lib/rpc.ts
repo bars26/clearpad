@@ -2,7 +2,9 @@ import { createPublicClient, custom, defineChain, http, type PublicClient, type 
 import { giwaSepoliaAutoRouteDeployment as deployment } from "@ammora-protocol/sdk";
 
 export { deployment };
-export const RPC_URL = deployment.chain.rpcUrls[0];
+// Scripts may point reads at a local fork (CLEARPAD_RPC); the browser build always uses the public RPC.
+const envRpc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.CLEARPAD_RPC;
+export const RPC_URL = envRpc || deployment.chain.rpcUrls[0];
 export const EXPLORER = deployment.chain.blockExplorerUrl;
 
 export const giwaSepolia = defineChain({
@@ -37,7 +39,7 @@ export const pacedHttp = (url = RPC_URL, maxInFlight = 4): Transport => {
     waiters.shift()?.();
   };
   return (parameters) => {
-    const base = http(url, { retryCount: 0 })(parameters);
+    const base = http(url, { retryCount: 0, timeout: envRpc ? 300_000 : 10_000 })(parameters);
     return custom(
       {
         request: async (args) => {

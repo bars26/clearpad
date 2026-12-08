@@ -86,7 +86,7 @@ export const send = async (w: Wallet, tx: { to: Address; data?: `0x${string}`; v
   // Simulate first: a revert is shown to the user instead of a wallet prompt.
   await publicClient.call({ account: w.address, to: tx.to, data: tx.data, value: tx.value });
   // A silently restored wallet may sit on another network; switch before signing.
-  if (window.ethereum) await ensureChain(window.ethereum);
+  if (typeof window !== "undefined" && window.ethereum) await ensureChain(window.ethereum);
   const hash = await w.client.sendTransaction({ account: w.address, chain: giwaSepolia, to: tx.to, data: tx.data, value: tx.value });
   const receipt = await publicClient.waitForTransactionReceipt({ hash, pollingInterval: 2_000, timeout: 180_000 });
   if (receipt.status !== "success") throw new Error(`Transaction reverted: ${hash}`);

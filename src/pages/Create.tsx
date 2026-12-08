@@ -3,6 +3,7 @@ import { TEAMLINK_URL, handle, isWebsite } from "../lib/teamlink";
 import type { IndexFile } from "../lib/indexTypes";
 import { loadConfig, shortError, type ConfigView } from "../lib/launch";
 import { WETH, createLaunch, type Wallet } from "../lib/wallet";
+import { CLEARPAD_STANDARD } from "../lib/policy";
 import { Avatar, CheckList, Notice, TxLink, Verdict, fmt } from "../ui";
 
 const toBase64 = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
@@ -33,7 +34,7 @@ export const Create = ({ index, wallet, onConnect }: { index?: IndexFile; wallet
   const [result, setResult] = useState<{ hash: string; curve: string }>();
 
   useEffect(() => {
-    if (configId === undefined && usable.length) setConfigId(usable.find((c) => c.id === 10)?.id ?? usable[0]!.id);
+    if (configId === undefined && usable.length) setConfigId(usable.find((c) => c.id === CLEARPAD_STANDARD?.configId)?.id ?? usable.find((c) => c.id === 10)?.id ?? usable[0]!.id);
   }, [usable, configId]);
 
   useEffect(() => {
@@ -99,13 +100,18 @@ export const Create = ({ index, wallet, onConnect }: { index?: IndexFile; wallet
             <select value={configId ?? ""} onChange={(e) => setConfigId(Number(e.target.value))}>
               {options.map((o) => (
                 <option key={o.id} value={o.id} disabled={!o.enabled || o.verdict !== "ready"}>
-                  #{o.id} · {o.migrationMode === 0 ? "concentrated" : "compounding"} · target{" "}
+                  #{o.id}{o.id === CLEARPAD_STANDARD?.configId ? " · Clearpad Standard" : ""} · {o.migrationMode === 0 ? "concentrated" : "compounding"} · target{" "}
                   {fmt(o.threshold, 18)} WETH
                   {!o.enabled ? " · disabled" : o.verdict !== "ready" ? " · BLOCKED: cannot graduate" : ""}
                 </option>
               ))}
             </select>
           </label>
+          <p className="muted small">
+            {CLEARPAD_STANDARD
+              ? <>Default: <a href="#/standard">Clearpad Standard</a>, the 6.5 WETH policy Clearpad tested end to end.</>
+              : <>Clearpad&apos;s own 6.5 WETH policy is described on the <a href="#/standard">Standard</a> page.</>}
+          </p>
           {viewErr && <Notice kind="error">{viewErr}</Notice>}
           {!view && !viewErr && <p className="muted">Reading Config #{configId} live…</p>}
           {view && c && (

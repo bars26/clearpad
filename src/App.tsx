@@ -11,6 +11,7 @@ import { Audit } from "./pages/Audit";
 import { About } from "./pages/About";
 import { Portfolio } from "./pages/Portfolio";
 import { Swap } from "./pages/Swap";
+import { Standard } from "./pages/Standard";
 
 const useHash = () => {
   const [hash, setHash] = useState(() => window.location.hash.slice(1) || "/");
@@ -71,6 +72,7 @@ export default function App() {
           {nav("/swap", "Swap")}
           {nav("/create", "Create")}
           {nav("/portfolio", "Portfolio")}
+          {nav("/standard", "Standard")}
           {nav("/audit", "Config audit")}
           {nav("/about", "How it works")}
         </nav>
@@ -101,6 +103,8 @@ export default function App() {
           <Swap index={index} wallet={wallet} onConnect={connect} curve={arg} />
         ) : path === "portfolio" ? (
           <Portfolio key={arg ?? "me"} index={index} wallet={wallet} onConnect={connect} address={arg} />
+        ) : path === "standard" ? (
+          <Standard wallet={wallet} onConnect={connect} />
         ) : path === "about" ? (
           <About />
         ) : (

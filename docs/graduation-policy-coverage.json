@@ -1,0 +1,31 @@
+{
+  "profile": "Clearpad Standard, Ammora recommended 6.5 WETH target",
+  "source": "https://docs.ammora.org/ai/launchpad-graduation.md",
+  "chain": 91342,
+  "registry": "0x6d043014972b87406C4757a5f2d655A24e0b0aF9",
+  "quote": { "token": "0x4200000000000000000000000000000000000006", "symbol": "WETH", "decimals": 18 },
+  "migrationQuoteThresholdRaw": "6500000000000000000",
+  "policyBuilder": "src/lib/policy.ts (buildStandardPolicy)",
+  "approvedConfig": null,
+  "proposedConfig": "built per owner; registered identity is recorded in CLEARPAD_STANDARD after the operator signs",
+  "reconciliation": {
+    "totalSupply": "curve sale + graduation pool deposit, exactly (about 1,000,000,000 tokens, 9 decimals)",
+    "curve": "one segment, 800M tokens for >= 6.5 WETH, end price 16x start",
+    "pool": "concentrated, range [curve start, 16x curve end], about 200M tokens + <= 6.5 WETH at the curve's terminal price",
+    "lockedBase": "0",
+    "migrationQuoteFeeBps": 0
+  },
+  "quarantined": ["Config 6 / 0x6048908774397e0691bb0e19f72dabb790eb0d892d6081d3622b39e7f738e667 blocked in loadConfig and Create"],
+  "tests": {
+    "unit": "src/lib/policy.test.ts, src/lib/readiness.test.ts (vitest)",
+    "sdkValidator": "assertAmmoraV4Config passes",
+    "liveSimulation": "scripts/policy-preview.ts: planCreateAmmoraV4Config simulated against the live registry",
+    "forkEndToEnd": {
+      "script": "scripts/fork-e2e.ts",
+      "date": "2026-12-09",
+      "result": "register -> create -> 4 buys (last one graduation-boundary at 6.500000000000000001 WETH) -> migrate status 3 -> pool sale received exactly the quote",
+      "pool": "6.487 WETH + 199,600,000 tokens after migration"
+    }
+  },
+  "unverified": ["A real 6.5 WETH raise on GIWA Sepolia itself (testnet WETH is scarce)", "Mainnet"]
+}
