@@ -4,6 +4,7 @@ import type { IndexFile } from "../lib/indexTypes";
 import { loadPortfolio, type Portfolio as P } from "../lib/portfolio";
 import { shortError, STATUS_LABEL } from "../lib/launch";
 import type { Wallet } from "../lib/wallet";
+import { displayOf } from "../lib/teamlink";
 import { Earnings } from "../components/Earnings";
 import { AddressLink, Avatar, Notice, Ring, Verdict, fmt, short } from "../ui";
 
@@ -133,7 +134,7 @@ export const Portfolio = ({ index, wallet, onConnect, address }: Props) => {
                 return (
                   <a key={h.launch.curve} className={`holding ${bad ? "card-bad" : ""}`} href={`#/token/${h.launch.curve}`}>
                     <div className="card-title">
-                      <Avatar seed={h.launch.token} symbol={h.launch.symbol} />
+                      <Avatar seed={h.launch.token} symbol={h.launch.symbol} image={displayOf(h.launch.metadataURI).image} />
                       <div>
                         <strong>{h.launch.symbol}</strong>
                         <span>{h.launch.name}</span>
@@ -169,7 +170,7 @@ export const Portfolio = ({ index, wallet, onConnect, address }: Props) => {
                 {data.created.map((l) => (
                   <a key={l.curve} className={`card ${blocked(l.configId) ? "card-bad" : ""}`} href={`#/token/${l.curve}`}>
                     <div className="card-title">
-                      <Avatar seed={l.token} symbol={l.symbol} />
+                      <Avatar seed={l.token} symbol={l.symbol} image={displayOf(l.metadataURI).image} />
                       <div>
                         <strong>{l.symbol}</strong>
                         <span>{l.name}</span>

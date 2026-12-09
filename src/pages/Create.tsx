@@ -132,7 +132,7 @@ export const Create = ({ index, wallet, onConnect }: { index?: IndexFile; wallet
       <div>
         <section className="panel sticky glow">
           <div className="preview">
-            <Avatar seed={`${name}${symbol}`} symbol={symbol || "?"} />
+            <Avatar seed={`${name}${symbol}`} symbol={symbol || "?"} image={/^https:\/\//.test(image) ? image : undefined} key={image} />
             <div>
               <strong>{symbol || "SYMBOL"}</strong>
               <span>{name || "Your token name"}</span>

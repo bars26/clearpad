@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7938fb"/><stop offset="0.38" stop-color="#666dfb"/><stop offset="0.7" stop-color="#49c9f4"/><stop offset="1" stop-color="#66f3ac"/>
+    </linearGradient>
+    <radialGradient id="tile" cx="0.42" cy="0.36" r="0.75">
+      <stop offset="0" stop-color="#26304f"/><stop offset="0.6" stop-color="#151b33"/><stop offset="1" stop-color="#0a0e1f"/>
+    </radialGradient>
+    <radialGradient id="face" cx="0.45" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#1c2442"/><stop offset="1" stop-color="#0d1226"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#666dfb"/><stop offset="0.55" stop-color="#49c9f4"/><stop offset="1" stop-color="#66f3ac"/>
+    </linearGradient>
+    <linearGradient id="petal2" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#7938fb"/><stop offset="1" stop-color="#9f7bff"/>
+    </linearGradient>
+    <radialGradient id="bead" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#b9f9dc"/><stop offset="1" stop-color="#49c9f4"/>
+    </radialGradient>
+    <radialGradient id="seed" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#66f3ac"/><stop offset="1" stop-color="#1f9d6a"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#050813"/>
+  <circle cx="256" cy="256" r="250" fill="none" stroke="url(#aurora)" stroke-width="6" opacity="0.9"/>
+  <circle cx="256" cy="256" r="236" fill="url(#tile)"/>
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#2d3760" stroke-width="3"/>
+  <circle cx="442.0" cy="256.0" r="7.5" fill="url(#bead)"/><circle cx="438.4" cy="292.3" r="7.5" fill="url(#bead)"/><circle cx="427.8" cy="327.2" r="7.5" fill="url(#bead)"/><circle cx="410.7" cy="359.3" r="7.5" fill="url(#bead)"/><circle cx="387.5" cy="387.5" r="7.5" fill="url(#bead)"/><circle cx="359.3" cy="410.7" r="7.5" fill="url(#bead)"/><circle cx="327.2" cy="427.8" r="7.5" fill="url(#bead)"/><circle cx="292.3" cy="438.4" r="7.5" fill="url(#bead)"/><circle cx="256.0" cy="442.0" r="7.5" fill="url(#bead)"/><circle cx="219.7" cy="438.4" r="7.5" fill="url(#bead)"/><circle cx="184.8" cy="427.8" r="7.5" fill="url(#bead)"/><circle cx="152.7" cy="410.7" r="7.5" fill="url(#bead)"/><circle cx="124.5" cy="387.5" r="7.5" fill="url(#bead)"/><circle cx="101.3" cy="359.3" r="7.5" fill="url(#bead)"/><circle cx="84.2" cy="327.2" r="7.5" fill="url(#bead)"/><circle cx="73.6" cy="292.3" r="7.5" fill="url(#bead)"/><circle cx="70.0" cy="256.0" r="7.5" fill="url(#bead)"/><circle cx="73.6" cy="219.7" r="7.5" fill="url(#bead)"/><circle cx="84.2" cy="184.8" r="7.5" fill="url(#bead)"/><circle cx="101.3" cy="152.7" r="7.5" fill="url(#bead)"/><circle cx="124.5" cy="124.5" r="7.5" fill="url(#bead)"/><circle cx="152.7" cy="101.3" r="7.5" fill="url(#bead)"/><circle cx="184.8" cy="84.2" r="7.5" fill="url(#bead)"/><circle cx="219.7" cy="73.6" r="7.5" fill="url(#bead)"/><circle cx="256.0" cy="70.0" r="7.5" fill="url(#bead)"/><circle cx="292.3" cy="73.6" r="7.5" fill="url(#bead)"/><circle cx="327.2" cy="84.2" r="7.5" fill="url(#bead)"/><circle cx="359.3" cy="101.3" r="7.5" fill="url(#bead)"/><circle cx="387.5" cy="124.5" r="7.5" fill="url(#bead)"/><circle cx="410.7" cy="152.7" r="7.5" fill="url(#bead)"/><circle cx="427.8" cy="184.8" r="7.5" fill="url(#bead)"/><circle cx="438.4" cy="219.7" r="7.5" fill="url(#bead)"/>
+  <circle cx="256" cy="256" r="166" fill="url(#face)" stroke="#2d3760" stroke-width="3"/>
+  <circle cx="256" cy="256" r="152" fill="none" stroke="url(#aurora)" stroke-width="1.5" opacity="0.5"/>
+  <path transform="rotate(22.5 256 256)" d="M256 248 C 236 220, 238 182, 256 158 C 274 182, 276 220, 256 248 Z" fill="url(#petal2)" opacity="0.9"/>
+  <path transform="rotate(67.5 256 256)" d="M256 248 C 236 220, 238 182, 256 158 C 274 182, 276 220, 256 248 Z" fill="url(#petal2)" opacity="0.9"/>
+  <path transform="rotate(112.5 256 256)" d="M256 248 C 236 220, 238 182, 256 158 C 274 182, 276 220, 256 248 Z" fill="url(#petal2)" opacity="0.9"/>
+  <path transform="rotate(157.5 256 256)" d="M256 248 C 236 220, 238 182, 256 158 C 274 182, 276 220, 256 248 Z" fill="url(#petal2)" opacity="0.9"/>
+  <path transform="rotate(202.5 256 256)" d="M256 248 C 236 220, 238 182, 256 158 C 274 182, 276 220, 256 248 Z" fill="url(#petal2)" opacity="0.9"/>
+  <path transform="rotate(247.5 256 256)" d="M256 248 C 236 220, 238 182, 256 158 C 274 182, 276 220, 256 248 Z" fill="url(#petal2)" opacity="0.9"/>
+  <path transform="rotate(292.5 256 256)" d="M256 248 C 236 220, 238 182, 256 158 C 274 182, 276 220, 256 248 Z" fill="url(#petal2)" opacity="0.9"/>
+  <path transform="rotate(337.5 256 256)" d="M256 248 C 236 220, 238 182, 256 158 C 274 182, 276 220, 256 248 Z" fill="url(#petal2)" opacity="0.9"/>
+  <path transform="rotate(0 256 256)" d="M256 252 C 206 222, 206 148, 256 112 C 306 148, 306 222, 256 252 Z" fill="url(#petal)" stroke="#0b1024" stroke-width="4"/>
+  <path transform="rotate(0 256 256)" d="M256 236 L 256 138" stroke="#0b1024" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path transform="rotate(45 256 256)" d="M256 252 C 206 222, 206 148, 256 112 C 306 148, 306 222, 256 252 Z" fill="url(#petal)" stroke="#0b1024" stroke-width="4"/>
+  <path transform="rotate(45 256 256)" d="M256 236 L 256 138" stroke="#0b1024" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path transform="rotate(90 256 256)" d="M256 252 C 206 222, 206 148, 256 112 C 306 148, 306 222, 256 252 Z" fill="url(#petal)" stroke="#0b1024" stroke-width="4"/>
+  <path transform="rotate(90 256 256)" d="M256 236 L 256 138" stroke="#0b1024" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path transform="rotate(135 256 256)" d="M256 252 C 206 222, 206 148, 256 112 C 306 148, 306 222, 256 252 Z" fill="url(#petal)" stroke="#0b1024" stroke-width="4"/>
+  <path transform="rotate(135 256 256)" d="M256 236 L 256 138" stroke="#0b1024" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path transform="rotate(180 256 256)" d="M256 252 C 206 222, 206 148, 256 112 C 306 148, 306 222, 256 252 Z" fill="url(#petal)" stroke="#0b1024" stroke-width="4"/>
+  <path transform="rotate(180 256 256)" d="M256 236 L 256 138" stroke="#0b1024" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path transform="rotate(225 256 256)" d="M256 252 C 206 222, 206 148, 256 112 C 306 148, 306 222, 256 252 Z" fill="url(#petal)" stroke="#0b1024" stroke-width="4"/>
+  <path transform="rotate(225 256 256)" d="M256 236 L 256 138" stroke="#0b1024" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path transform="rotate(270 256 256)" d="M256 252 C 206 222, 206 148, 256 112 C 306 148, 306 222, 256 252 Z" fill="url(#petal)" stroke="#0b1024" stroke-width="4"/>
+  <path transform="rotate(270 256 256)" d="M256 236 L 256 138" stroke="#0b1024" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path transform="rotate(315 256 256)" d="M256 252 C 206 222, 206 148, 256 112 C 306 148, 306 222, 256 252 Z" fill="url(#petal)" stroke="#0b1024" stroke-width="4"/>
+  <path transform="rotate(315 256 256)" d="M256 236 L 256 138" stroke="#0b1024" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <circle cx="256" cy="256" r="40" fill="#0b1024" stroke="url(#aurora)" stroke-width="4"/>
+  <circle cx="256" cy="256" r="7" fill="#66f3ac"/>
+  <circle cx="256.0" cy="235.0" r="6" fill="#49c9f4"/>
+  <circle cx="274.2" cy="245.5" r="6" fill="#49c9f4"/>
+  <circle cx="274.2" cy="266.5" r="6" fill="#49c9f4"/>
+  <circle cx="256.0" cy="277.0" r="6" fill="#49c9f4"/>
+  <circle cx="237.8" cy="266.5" r="6" fill="#49c9f4"/>
+  <circle cx="237.8" cy="245.5" r="6" fill="#49c9f4"/>
+</svg>

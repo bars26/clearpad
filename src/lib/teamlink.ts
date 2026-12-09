@@ -36,8 +36,8 @@ export function handle(value: unknown, kind: "x" | "tg"): string {
 
 export const isWebsite = (v: string) => /^https:\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]{1,5})?(\/[!-~]*)?$/.test(v) && v.length <= 200;
 
-/** Website / X / Telegram from a launch's data: URI metadata, as TeamLink reads them. */
-export function claimsOf(metadataURI: string | undefined): Claims | null {
+/** Decodes a launch's data: URI metadata JSON, or null. */
+function metaJson(metadataURI: string | undefined): Record<string, unknown> | null {
   if (!metadataURI?.startsWith("data:")) return null;
   const comma = metadataURI.indexOf(",");
   if (comma < 0) return null;
@@ -48,12 +48,26 @@ export function claimsOf(metadataURI: string | undefined): Claims | null {
       ? new TextDecoder().decode(Uint8Array.from(atob(body), (c) => c.charCodeAt(0)))
       : decodeURIComponent(body);
     const meta = JSON.parse(text);
-    if (!meta || typeof meta !== "object") return null;
-    const site = meta.website ?? meta.external_url;
-    return { website: typeof site === "string" ? site : "", x: handle(meta.twitter ?? meta.x, "x"), telegram: handle(meta.telegram, "tg") };
+    return meta && typeof meta === "object" ? (meta as Record<string, unknown>) : null;
   } catch {
     return null;
   }
+}
+
+/** Website / X / Telegram from a launch's data: URI metadata, as TeamLink reads them. */
+export function claimsOf(metadataURI: string | undefined): Claims | null {
+  const meta = metaJson(metadataURI);
+  if (!meta) return null;
+  const site = meta.website ?? meta.external_url;
+  return { website: typeof site === "string" ? site : "", x: handle(meta.twitter ?? meta.x, "x"), telegram: handle(meta.telegram, "tg") };
+}
+
+/** Image (https only) and description from a launch's metadata, for display. */
+export function displayOf(metadataURI: string | undefined): { image?: string; description?: string } {
+  const meta = metaJson(metadataURI);
+  const image = typeof meta?.image === "string" && /^https:\/\/[^\s"'<>]+$/.test(meta.image) && meta.image.length <= 300 ? meta.image : undefined;
+  const description = typeof meta?.description === "string" ? meta.description.slice(0, 280) : undefined;
+  return { image, description };
 }
 
 export async function readTeamLink(token: string): Promise<TeamLinkRecord | null> {

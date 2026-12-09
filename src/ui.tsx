@@ -241,12 +241,20 @@ export const CountUp = ({ value, ms = 900 }: { value: number; ms?: number }) => 
 };
 
 /** Deterministic gradient avatar from the token address. */
-export const Avatar = ({ seed, symbol, className = "avatar" }: { seed: string; symbol: string; className?: string }) => {
+export const Avatar = ({ seed, symbol, image, className = "avatar" }: { seed: string; symbol: string; image?: string; className?: string }) => {
+  const [broken, setBroken] = useState(false);
   let h = 0;
   for (const ch of seed.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   // Stay inside the violet → cyan → mint family.
   const a = 200 + (h % 140);
   const b = (a + 40 + ((h >> 8) % 60)) % 360;
+  if (image && !broken) {
+    return (
+      <span className={`${className} has-img`} aria-hidden>
+        <img src={image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+      </span>
+    );
+  }
   return (
     <span
       className={className}

@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isAddress, zeroAddress, type Address } from "viem";
+import { isAddress, parseAbi, zeroAddress, type Address } from "viem";
 import type { IndexFile } from "../lib/indexTypes";
 import { curveForToken, loadLaunch, shortError, STATUS_LABEL, type LaunchView } from "../lib/launch";
 import { graduate, type Wallet } from "../lib/wallet";
 import { SwapBox } from "../components/SwapBox";
 import { TeamLinkPanel } from "../components/TeamLinkPanel";
 import { routeFromView } from "../lib/trade";
+import { publicClient } from "../lib/rpc";
+import { displayOf } from "../lib/teamlink";
 import { AddressLink, Avatar, CheckList, CurveChart, InventoryBars, Notice, Ring, TxLink, Verdict, fmt } from "../ui";
 
 type Props = { curveOrToken: string; wallet?: Wallet; onConnect: () => void; index?: IndexFile };
@@ -37,6 +39,19 @@ export const TokenPage = ({ curveOrToken, wallet, onConnect, index }: Props) => 
   useEffect(() => {
     void load();
   }, [load]);
+
+  // Metadata straight from the token contract, so a launch made after the last index refresh still shows it.
+  const baseToken = view?.state.baseToken;
+  const [metadataURI, setMetadataURI] = useState<string>();
+  useEffect(() => {
+    if (!baseToken) return;
+    const fromIndex = indexRef.current?.launches.find((l) => l.token.toLowerCase() === baseToken.toLowerCase())?.metadataURI;
+    if (fromIndex) return setMetadataURI(fromIndex);
+    publicClient
+      .readContract({ address: baseToken, abi: parseAbi(["function metadataURI() view returns (string)"]), functionName: "metadataURI" })
+      .then((uri) => setMetadataURI(uri as string), () => undefined);
+  }, [baseToken]);
+  const display = displayOf(metadataURI);
 
   if (error) return <Notice kind="error">Could not read this launch: {error}</Notice>;
   if (!view) {
@@ -99,11 +114,12 @@ export const TokenPage = ({ curveOrToken, wallet, onConnect, index }: Props) => 
       </p>
       <section className="token-head">
         <div className="token-id">
-          <Avatar seed={state.baseToken} symbol={token.symbol} />
+          <Avatar seed={state.baseToken} symbol={token.symbol} image={display.image} />
           <div>
             <h1>
               {token.symbol} <span>{token.name}</span>
             </h1>
+            {display.description && <p className="token-desc">{display.description}</p>}
             <div className="meta">
               <span>
                 Token <AddressLink address={state.baseToken} />
@@ -207,7 +223,7 @@ export const TokenPage = ({ curveOrToken, wallet, onConnect, index }: Props) => 
 
           <TeamLinkPanel
             token={state.baseToken}
-            metadataURI={index?.launches.find((l) => l.token.toLowerCase() === state.baseToken.toLowerCase())?.metadataURI}
+            metadataURI={metadataURI}
           />
         </div>
 

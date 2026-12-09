@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { IndexFile, IndexedLaunch } from "../lib/indexTypes";
 import { STATUS_LABEL } from "../lib/launch";
+import { displayOf } from "../lib/teamlink";
 import { Avatar, CountUp, Notice, Ring, Verdict, short } from "../ui";
 
 type Filter = "all" | "live" | "graduated" | "stuck";
@@ -191,7 +192,7 @@ export const Feed = ({ index, error }: { index?: IndexFile; error?: string }) =>
                   style={{ animationDelay: `${Math.min(i, 18) * 30}ms` }}
                 >
                   <div className="card-title">
-                    <Avatar seed={l.token} symbol={l.symbol} />
+                    <Avatar seed={l.token} symbol={l.symbol} image={displayOf(l.metadataURI).image} />
                     <div>
                       <strong>{l.symbol || "?"}</strong>
                       <span>{l.name}</span>
