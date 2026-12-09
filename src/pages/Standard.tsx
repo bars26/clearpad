@@ -92,12 +92,19 @@ export const Standard = ({ wallet, onConnect }: { wallet?: Wallet; onConnect: ()
       </section>
 
       <section className="panel">
-        <h2>Tested end to end</h2>
+        <h2>Graduated on GIWA Sepolia</h2>
         <p className="muted">
-          On a local fork of GIWA Sepolia (Dec 9, 2026), Clearpad&apos;s own code registered this policy, created a token,
-          bought 6.61 WETH in four buys (the last one stopped exactly at the 6.5 WETH boundary), called{" "}
-          <code>migrate()</code> and sold 80M tokens in the graduated pool. The pool opened with 6.49 WETH and 199.6M tokens,
-          and the sale received exactly the quoted amount. Script: <code>scripts/fork-e2e.ts</code>.
+          The first Clearpad Standard launch, <a href="#/token/0x4af25164942104734fACBcd0a07850c2f51AA6f0">Sumaksae (SUMAK)</a>,
+          raised 6.5 WETH and graduated on Dec 9, 2026. The Ammora pool opened with 6.487 WETH and 199.6M SUMAK, as the
+          policy math predicted.
+        </p>
+        <ul className="muted small">
+          <li>Create: <TxLink hash="0xdd507b7e5c1d4419f7908ac9a3b73780d927aa5e4d923a0c2c4b611ae185eecd" /></li>
+          <li>Final buy to 6.5 WETH (ReadyToMigrate): <TxLink hash="0x886e0b5fc8f51b1bceb45fd66dfb230cfdc4c03594447c0620cd4aac12b3ddf6" /></li>
+          <li>migrate() into the pool: <TxLink hash="0xa89e63d3bb07a87ed8b7dc4a879875c4b8399df2433cdd03cdc591c43e0cfc15" /></li>
+        </ul>
+        <p className="muted small">
+          Before registration the same flow ran on a local fork with Clearpad&apos;s own code (<code>scripts/fork-e2e.ts</code>).
         </p>
       </section>
 
