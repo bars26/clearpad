@@ -66,7 +66,7 @@ export const TokenPage = ({ curveOrToken, wallet, onConnect, index }: Props) => 
         </p>
         <section className="token-head">
           <div className="token-id">
-            {known ? <Avatar seed={known.token} symbol={known.symbol} /> : <span className="avatar sk" />}
+            {known ? <Avatar seed={known.token} symbol={known.symbol} image={displayOf(known.metadataURI).image} /> : <span className="avatar sk" />}
             <div>
               <h1>
                 {known?.symbol ?? <span className="sk sk-text" style={{ width: "6rem" }} />} <span>{known?.name}</span>
