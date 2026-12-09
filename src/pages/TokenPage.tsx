@@ -173,7 +173,9 @@ export const TokenPage = ({ curveOrToken, wallet, onConnect, index }: Props) => 
               <dt>Raised</dt>
               <dd>
                 {migrated
-                  ? `${fmt(state.migrationQuoteThreshold, quote.decimals)} ${quote.symbol} target reached, moved to the pool`
+                  ? state.migrationQuoteThreshold > 0n
+                    ? `${fmt(state.migrationQuoteThreshold, quote.decimals)} ${quote.symbol} target reached, moved to the pool`
+                    : "Curve sold out, moved to the pool"
                   : `${fmt(state.quoteReserve, quote.decimals)} / ${fmt(state.migrationQuoteThreshold, quote.decimals)} ${quote.symbol}`}
               </dd>
               <dt>Tokens in curve</dt>
