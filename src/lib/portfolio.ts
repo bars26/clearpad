@@ -158,3 +158,36 @@ export const loadPortfolio = async (owner: Address, index: IndexFile): Promise<P
     asOfBlock: head,
   };
 };
+
+/**
+ * The static index is rebuilt hourly. This adds launches created since then, with
+ * their name, symbol and live curve state, so a new token shows up right away.
+ */
+export const withRecentLaunches = async (index: IndexFile): Promise<IndexFile> => {
+  const head = await publicClient.getBlockNumber();
+  const known = new Set(index.launches.map((l) => l.token.toLowerCase()));
+  const fresh = (await recentLaunches(index, head)).filter((l) => !known.has(l.token.toLowerCase())).slice(-200);
+  if (!fresh.length) return index;
+  const res = await publicClient.multicall({
+    contracts: fresh.flatMap((l) => [
+      { address: l.token as Address, abi: erc20Abi, functionName: "name" as const },
+      { address: l.token as Address, abi: erc20Abi, functionName: "symbol" as const },
+      { address: l.curve as Address, abi: curveAbi, functionName: "status" as const },
+      { address: l.curve as Address, abi: curveAbi, functionName: "quoteReserve" as const },
+      { address: l.curve as Address, abi: curveAbi, functionName: "migrationQuoteThreshold" as const },
+    ]),
+    blockNumber: head,
+  });
+  const filled = fresh.map((l, i) => {
+    const r = res.slice(i * 5, i * 5 + 5).map((x) => x.result);
+    return {
+      ...l,
+      name: typeof r[0] === "string" ? r[0] : "",
+      symbol: typeof r[1] === "string" ? r[1] : "",
+      status: typeof r[2] === "number" ? r[2] : 1,
+      quoteReserve: typeof r[3] === "bigint" ? r[3].toString() : "0",
+      threshold: typeof r[4] === "bigint" ? r[4].toString() : "0",
+    };
+  });
+  return { ...index, launches: [...index.launches, ...filled.sort((a, b) => a.block - b.block)] };
+};

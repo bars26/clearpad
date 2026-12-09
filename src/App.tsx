@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { IndexFile } from "./lib/indexTypes";
+import { withRecentLaunches } from "./lib/portfolio";
 import { connectWallet, onAccountsChanged, restoreWallet, type Wallet } from "./lib/wallet";
 import { shortError } from "./lib/launch";
 import { short } from "./ui";
@@ -36,7 +37,11 @@ export default function App() {
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}index.json`, { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`index.json ${r.status}`))))
-      .then(setIndex)
+      .then((ix: IndexFile) => {
+        setIndex(ix);
+        // Then add launches made since the hourly index build; keep the static index if this fails.
+        withRecentLaunches(ix).then(setIndex, () => undefined);
+      })
       .catch((e) => setIndexError(String(e.message ?? e)));
   }, []);
 
