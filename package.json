@@ -14,7 +14,7 @@
     "check:launch": "tsx scripts/check-launch.ts"
   },
   "dependencies": {
-    "@ammora-protocol/sdk": "0.3.9",
+    "@ammora-protocol/sdk": "0.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "viem": "2.58.8"

@@ -61,7 +61,7 @@ export const About = () => (
     </ul>
     <h2>Built with the Ammora SDK</h2>
     <p>
-      <code>@ammora-protocol/sdk</code> 0.3.9: <code>getAmmoraV4ConfigAtBlock</code> for Config snapshots,{" "}
+      <code>@ammora-protocol/sdk</code> 0.4.4: <code>getAmmoraV4ConfigAtBlock</code> for Config snapshots,{" "}
       <code>AmmoraV4LaunchCurveClient</code> for curve state, quotes, swap plans and migration plans,{" "}
       <code>classifyAmmoraV4ExactInputFill</code> for final fills, <code>buildCreateAmmoraV4Launch</code> and{" "}
       <code>parseAmmoraV4LaunchCreatedReceipt</code> for creation. The launch list is indexed from the factory's{" "}

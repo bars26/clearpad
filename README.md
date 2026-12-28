@@ -37,7 +37,7 @@ curve's live `migrate()` simulation reverts as predicted.
 
 ## SDK usage
 
-`@ammora-protocol/sdk` 0.3.9: `getAmmoraV4ConfigAtBlock`, `getAmmoraV4NextConfigId`, `AmmoraV4LaunchCurveClient`
+`@ammora-protocol/sdk` 0.4.4: `getAmmoraV4ConfigAtBlock`, `getAmmoraV4NextConfigId`, `AmmoraV4LaunchCurveClient`
 (state, quotes, `planSwapExactInput`, `planMigrateAtBlock`), `classifyAmmoraV4ExactInputFill`,
 `buildCreateAmmoraV4Launch`, `parseAmmoraV4LaunchCreatedReceipt`, and the `giwaSepoliaAutoRouteDeployment` catalog.
 
