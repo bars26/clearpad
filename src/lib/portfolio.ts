@@ -1,5 +1,6 @@
 import { erc20Abi, parseAbi, parseAbiItem, type Address } from "viem";
 import type { IndexFile, IndexedLaunch } from "./indexTypes";
+import { heldTokens } from "./explorer";
 import { deployment, publicClient } from "./rpc";
 import { WETH } from "./wallet";
 
@@ -69,15 +70,28 @@ export const loadPortfolio = async (owner: Address, index: IndexFile): Promise<P
     publicClient.getBalance({ address: owner, blockNumber: head }),
     publicClient.readContract({ address: WETH, abi: erc20Abi, functionName: "balanceOf", args: [owner], blockNumber: head }),
   ]);
-  const fresh = await recentLaunches(index, head).catch(() => []);
+  const [fresh, hint] = await Promise.all([
+    recentLaunches(index, head).catch(() => []),
+    heldTokens(owner).catch(() => undefined),
+  ]);
   const known = new Set(index.launches.map((l) => l.token.toLowerCase()));
   const all = [...index.launches, ...fresh.filter((l) => !known.has(l.token.toLowerCase()))];
+  // With thousands of launches, reading every balance takes over a minute. Read only what the
+  // explorer has seen in this wallet, what it launched, and the newest launches (the explorer
+  // can lag a little). Without the explorer, read them all.
+  const newest = new Set(all.slice(-150).map((l) => l.token.toLowerCase()));
+  const toRead = hint
+    ? all.filter((l) => {
+        const t = l.token.toLowerCase();
+        return hint.has(t) || newest.has(t) || l.creator.toLowerCase() === owner.toLowerCase();
+      })
+    : all;
 
   const [eth, weth] = await balancesP;
 
-  // Balances for every launch token, 150 per Multicall3 request.
+  // Balances from the chain, 150 per Multicall3 request.
   const held: { launch: IndexedLaunch; balance: bigint }[] = [];
-  const groups = chunk(all, 150);
+  const groups = chunk(toRead, 150);
   const results = await Promise.all(
     groups.map((group) =>
       publicClient.multicall({

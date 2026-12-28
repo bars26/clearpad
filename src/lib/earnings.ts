@@ -1,6 +1,7 @@
 import { erc20Abi, parseAbi, type Address, type Hash } from "viem";
 import { ammConcentratedPoolV3Abi, ammConcentratedPositionManagerV3Abi, buildClaimFeeVault, feeVaultAbi } from "@ammora-protocol/sdk";
 import type { IndexFile } from "./indexTypes";
+import { heldNftIds } from "./explorer";
 import { deployment, publicClient } from "./rpc";
 import { WETH, encode, send, type Wallet } from "./wallet";
 
@@ -38,9 +39,14 @@ const candidateTokens = (index: IndexFile | undefined, owner: Address) => {
   return [...tokens.values()];
 };
 
-const findPositions = async (owner: Address): Promise<bigint[]> => {
+const allPositionIds = async (): Promise<bigint[]> => {
   const next = (await publicClient.readContract({ address: POSITION_MANAGER, abi: nftAbi, functionName: "nextTokenId" })) as bigint;
-  const ids = Array.from({ length: Number(next) - 1 }, (_, i) => BigInt(i + 1));
+  return Array.from({ length: Number(next) - 1 }, (_, i) => BigInt(i + 1));
+};
+
+/** The explorer names the candidate ids (every id if it is down); ownership is always read from the chain. */
+const findPositions = async (owner: Address): Promise<bigint[]> => {
+  const ids = await heldNftIds(POSITION_MANAGER, owner).catch(allPositionIds);
   const owners = (
     await Promise.all(
       chunk(ids, 400).map((part) =>

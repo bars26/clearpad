@@ -89,7 +89,7 @@ export const Portfolio = ({ index, wallet, onConnect, address }: Props) => {
       </section>
 
       {err && <Notice kind="error">{err}</Notice>}
-      {!data && !err && <p className="muted">Reading balances for every launch token…</p>}
+      {!data && !err && <p className="muted">Reading balances from the chain…</p>}
 
       {data && (
         <>
